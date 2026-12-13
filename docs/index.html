@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: scripts, styles and data may only come from this site itself.
+       Two narrow exceptions:
+       - connect-src allows the live Bitcoin price feed from Coinbase.
+       - style-src allows ONE exact stylesheet, identified by its hash: the one
+         the chart library adds for its TradingView logo. If the library is
+         updated, the browser console will print the new hash to put here. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-3pRED1tOXas1FXFoPb9TGCjmYe9XQsmO9OV23khV2nY='; img-src 'self'; connect-src 'self' wss://ws-feed.exchange.coinbase.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A live dashboard of US interest rates, inflation, jobs, stocks, the dollar, gold, oil and Bitcoin, with a plain-English guide to reading them together.">
+  <title>Daily Economy Dashboard | Grant Johnston</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart library (TradingView Lightweight Charts), stored in this repo -->
+  <script src="vendor/lightweight-charts.standalone.production.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Daily Economy Dashboard</h1>
+      <p class="subtitle">15 market and economy indicators. Bitcoin streams live, market prices refresh every 15 minutes on weekdays, and the rest update as they're published.</p>
+      <p class="updated" id="updated">Loading the latest data…</p>
+    </header>
+
+    <section class="today" aria-labelledby="today-heading">
+      <h2 id="today-heading">Today's read</h2>
+      <ul id="signals" class="signals"></ul>
+    </section>
+
+    <div id="groups"></div>
+
+    <section class="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">How to read this dashboard</h2>
+      <p>Read the indicators in this order, from the Fed outward, because each layer reacts to the one before it.</p>
+      <p><strong>Start with the Fed.</strong> The fed funds rate is what banks charge each other for overnight loans, and the Federal Reserve sets a target range for it. Almost everything else on this page moves on where traders think that rate is heading next.</p>
+      <p><strong>Read the bond market next.</strong> The 2-year Treasury yield mostly reflects where markets expect the Fed's rate to be over the next couple of years. The 10-year adds expectations for growth and inflation over a decade. The gap between them is the yield curve, and it is normally positive. When it turns negative ("inverted"), investors expect rate cuts, usually because they expect a slowdown. An inverted 10-year/2-year curve came before each of the last eight US recessions, back to 1969, but the lag can be long, so treat it as a warning light, not a countdown. Mortgage rates usually move with the 10-year.</p>
+      <p><strong>Separate inflation from growth.</strong> Breakeven inflation is what bond traders expect inflation to average over the next 10 years. CPI is what inflation actually was over the past year. Subtract breakeven from the 10-year yield and you get a rough real yield: what safe money earns after inflation. For growth, watch jobs. A steady climb in weekly jobless claims is often the first sign the job market is cooling, and the monthly unemployment rate confirms it later.</p>
+      <p><strong>Check the mood.</strong> Stocks rising while the VIX sits below about 15 means investors are calm. A VIX above 30 usually comes with sharp sell-offs. Those levels are rules of thumb, not laws. In recent years Bitcoin has often traded like a high-risk asset, tending to do best when money is cheap and investors feel confident, though the link is loose.</p>
+      <p><strong>Then the dollar and commodities.</strong> Gold and oil are priced in dollars, so a stronger dollar (DXY) tends to push them down. Gold has usually risen when real yields fall, though that link weakened from 2022 as central banks bought gold heavily. Oil feeds straight into gas prices and, a few months later, into CPI.</p>
+      <p><strong>Put it together.</strong> When yields fall, the curve climbs out of inversion, jobless claims rise and the VIX jumps, markets are bracing for a slowdown. When yields, stocks and breakeven inflation rise together, they're pricing in growth and inflation. No single number tells the story. Look for several pointing the same way.</p>
+    </section>
+
+    <section class="table-section" aria-labelledby="table-heading">
+      <h2 id="table-heading">All values</h2>
+      <div class="table-wrap">
+        <table id="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Indicator</th>
+              <th scope="col">Latest</th>
+              <th scope="col">As of</th>
+              <th scope="col">Last reading</th>
+              <th scope="col">1 month</th>
+              <th scope="col">1 year</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>Data: <a href="https://fred.stlouisfed.org/" rel="noopener noreferrer">FRED, Federal Reserve Bank of St. Louis</a>; Yahoo Finance (via the yfinance library), whose quotes can be delayed up to 15 minutes; and the Coinbase Exchange public price feed for live Bitcoin. Changes for rates are in percentage points (pp); everything else is percent change.</p>
+      <p>Charts: <a href="https://www.tradingview.com/" rel="noopener noreferrer">TradingView Lightweight Charts™</a>, Copyright (c) 2026 TradingView, Inc. Licensed under the Apache License 2.0.</p>
+      <p>For learning only, not investment advice.</p>
+      <p>Built by <a href="https://grant-johnston.github.io/">Grant Johnston</a> with Python, MariaDB and SQL. <a href="https://github.com/grant-johnston/econ-dashboard" rel="noopener noreferrer">See the code on GitHub</a>.</p>
+    </footer>
+  </main>
+
+  <!-- The full-size chart opens in this dialog -->
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <div class="detail-head">
+      <div>
+        <h2 id="detail-title"></h2>
+        <p class="detail-value"><span id="detail-value"></span> <span id="detail-status" class="status"></span></p>
+      </div>
+      <button type="button" id="detail-close" class="close-button" aria-label="Close chart">✕</button>
+    </div>
+    <div class="range-buttons" id="range-buttons" role="group" aria-label="Chart time range"></div>
+    <div class="detail-chart" id="detail-chart"></div>
+    <dl class="changes detail-changes" id="detail-changes"></dl>
+    <p class="note" id="detail-note"></p>
+  </dialog>
+</body>
+</html>

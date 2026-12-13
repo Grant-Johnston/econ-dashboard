@@ -1,0 +1,16 @@
+code,name,group,source,units,change_type,frequency,decimals,live,live_symbol,plain_note
+DFF,Fed funds rate,Rates,fred,%,pp,daily7,2,,,The interest rate banks charge each other for overnight loans. The Federal Reserve sets a target range for it.
+DGS2,2-year Treasury yield,Rates,fred,%,pp,daily,2,,,What the US government pays to borrow for 2 years. It tracks where markets expect the Fed's rate to go.
+DGS10,10-year Treasury yield,Rates,fred,%,pp,daily,2,,,What the US government pays to borrow for 10 years. A benchmark for mortgages and other long-term loans.
+T10Y2Y,Yield curve (10-year minus 2-year),Rates,fred,pp,pp,daily,2,,,The gap between the 10-year and 2-year yields. Below zero means the curve is inverted.
+MORTGAGE30US,30-year mortgage rate,Rates,fred,%,pp,weekly,2,,,"The average rate on a 30-year fixed home loan, from Freddie Mac's weekly survey."
+T10YIE,10-year breakeven inflation,Inflation,fred,%,pp,daily,2,,,The average yearly inflation the bond market expects over the next 10 years.
+CPIAUCSL,Inflation (CPI past 12 months),Inflation,fred,%,yoy,monthly,1,,,"How much consumer prices rose over the past 12 months, from the Consumer Price Index."
+UNRATE,Unemployment rate,Jobs,fred,%,pp,monthly,1,,,The share of people in the labor force who want a job but don't have one.
+ICSA,Initial jobless claims,Jobs,fred,claims,pct,weekly,0,,,New unemployment claims filed each week. A rising trend is an early sign of layoffs.
+^GSPC,S&P 500,Stocks and risk,yahoo,index,pct,daily,0,15min,^GSPC,An index of 500 large US companies and the most common gauge of the US stock market. Index funds such as FXAIX track it.
+VIXCLS,VIX volatility index,Stocks and risk,fred,index,pct,daily,1,15min,^VIX,How much the stock market is expected to swing over the next 30 days. Often called the fear gauge.
+DX-Y.NYB,US Dollar Index (DXY),Dollar and commodities,yahoo,index,pct,daily,2,15min,DX-Y.NYB,"The dollar's value against six major currencies, led by the euro."
+GC=F,Gold,Dollar and commodities,yahoo,$/oz,pct,daily,0,15min,GC=F,"The price of one troy ounce of gold, from the nearest futures contract."
+DCOILWTICO,WTI crude oil,Dollar and commodities,fred,$/bbl,pct,daily,2,15min,CL=F,The price of one barrel of US benchmark crude oil.
+BTC-USD,Bitcoin,Crypto,yahoo,$,pct,daily7,0,stream,BTC-USD,"The price of one bitcoin in US dollars. It trades every day, weekends included."

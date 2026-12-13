@@ -1,0 +1,5 @@
+# Exact versions, so the project behaves the same every time you install it.
+# Install with:  .venv/bin/pip install -r requirements.txt
+requests==2.34.2
+PyMySQL==1.2.4
+yfinance==1.8.0
